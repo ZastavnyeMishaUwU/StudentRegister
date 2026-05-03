@@ -1,0 +1,56 @@
+﻿@model StudentRegister.Models.Student
+
+@{
+    ViewData["Title"] = "Додати студента";
+}
+
+<h1>Додати студента</h1>
+
+@using (Html.BeginForm("Create", "Students", FormMethod.Post))
+{
+    <p>
+        @Html.LabelFor(model => model.FirstName, "Ім'я")
+        <br />
+        @Html.TextBoxFor(model => model.FirstName)
+        <br />
+        @Html.ValidationMessageFor(model => model.FirstName)
+    </p>
+
+    <p>
+        @Html.LabelFor(model => model.LastName, "Прізвище")
+        <br />
+        @Html.TextBoxFor(model => model.LastName)
+        <br />
+        @Html.ValidationMessageFor(model => model.LastName)
+    </p>
+
+    <p>
+        @Html.LabelFor(model => model.Age, "Вік")
+        <br />
+        @Html.TextBoxFor(model => model.Age, new { type = "number" })
+        <br />
+        @Html.ValidationMessageFor(model => model.Age)
+    </p>
+
+    <p>
+        @Html.LabelFor(model => model.Group, "Група")
+        <br />
+        @Html.TextBoxFor(model => model.Group)
+        <br />
+        @Html.ValidationMessageFor(model => model.Group)
+    </p>
+
+    <p>
+        @Html.LabelFor(model => model.Email, "Email")
+        <br />
+        @Html.TextBoxFor(model => model.Email)
+        <br />
+        @Html.ValidationMessageFor(model => model.Email)
+    </p>
+
+    <button type="submit">Додати</button>
+}
+
+<p>
+    <a href="/Students/Index">Перейти до списку студентів</a>
+</p>

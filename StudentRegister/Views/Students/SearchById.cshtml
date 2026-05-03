@@ -1,0 +1,42 @@
+﻿@model StudentRegister.Models.Student?
+
+@{
+    ViewData["Title"] = "Пошук за ID";
+}
+
+<h1>Пошук студента за ID</h1>
+
+@using (Html.BeginForm("SearchById", "Students", FormMethod.Post))
+{
+    <p>
+        <label>Введіть ID студента:</label>
+        <br />
+        <input type="number" name="id" />
+    </p>
+
+    <button type="submit">Знайти</button>
+}
+
+<hr />
+
+@if (ViewBag.Message != null)
+{
+    <p>@ViewBag.Message</p>
+}
+
+@if (Model != null)
+{
+    <h3>Знайдено студента:</h3>
+
+    <p><b>ID:</b> @Model.Id</p>
+    <p><b>Ім'я:</b> @Model.FirstName</p>
+    <p><b>Прізвище:</b> @Model.LastName</p>
+    <p><b>Вік:</b> @Model.Age</p>
+    <p><b>Група:</b> @Model.Group</p>
+    <p><b>Email:</b> @Model.Email</p>
+    <p><b>Дата створення:</b> @Model.CreatedAt.ToString("dd.MM.yyyy HH:mm")</p>
+}
+
+<p>
+    <a href="/Students/Index">Перейти до списку студентів</a>
+</p>

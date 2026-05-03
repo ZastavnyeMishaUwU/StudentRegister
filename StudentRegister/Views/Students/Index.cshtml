@@ -1,0 +1,54 @@
+﻿@model List<StudentRegister.Models.Student>
+
+@{
+    ViewData["Title"] = "Список студентів";
+}
+
+<h1>Список студентів</h1>
+
+<p>
+    <a href="/Students/Create">Додати нового студента</a>
+</p>
+
+<p>
+    <a href="/Students/SearchById">Пошук студента за ID</a> |
+    <a href="/Students/SearchByAge">Пошук студентів за віком</a>
+</p>
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>ID</th>
+        <th>Ім'я</th>
+        <th>Прізвище</th>
+        <th>Вік</th>
+        <th>Група</th>
+        <th>Email</th>
+        <th>Дата створення</th>
+        <th>Деталі</th>
+    </tr>
+
+    @foreach (var student in Model)
+    {
+        <tr>
+            <td>@student.Id</td>
+            <td>@student.FirstName</td>
+            <td>@student.LastName</td>
+            <td>@student.Age</td>
+            <td>@student.Group</td>
+            <td>@student.Email</td>
+            <td>@student.CreatedAt.ToString("dd.MM.yyyy HH:mm")</td>
+            <td>
+                <a href="/Students/Details/@student.Id">Переглянути</a>
+            </td>
+        </tr>
+    }
+</table>
+
+@if (Model.Count == 0)
+{
+    <p>Студентів ще немає.</p>
+}
+
+<p>
+    <a href="/">Повернутися на головну</a>
+</p>

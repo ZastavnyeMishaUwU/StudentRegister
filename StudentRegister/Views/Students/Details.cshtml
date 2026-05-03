@@ -1,0 +1,39 @@
+﻿@model StudentRegister.Models.Student
+
+@{
+    ViewData["Title"] = "Деталі студента";
+}
+
+<h1>Деталі студента</h1>
+
+<p>
+    <b>ID:</b> @Model.Id
+</p>
+
+<p>
+    <b>Ім'я:</b> @Model.FirstName
+</p>
+
+<p>
+    <b>Прізвище:</b> @Model.LastName
+</p>
+
+<p>
+    <b>Вік:</b> @Model.Age
+</p>
+
+<p>
+    <b>Група:</b> @Model.Group
+</p>
+
+<p>
+    <b>Email:</b> @Model.Email
+</p>
+
+<p>
+    <b>Дата створення:</b> @Model.CreatedAt.ToString("dd.MM.yyyy HH:mm")
+</p>
+
+<p>
+    <a href="/Students/Index">Назад до списку</a>
+</p>
